@@ -182,7 +182,7 @@
               desc: "見て・選んで・送るだけ。観察チェックから申し送り・報告記録を自動で作成します。",
               scene: "日々の状態観察、夜間オンコール前の状態確認、事故直後の初期記録",
               features: ["バイタル・意識・症状・摂取/排泄・事故/外傷をタップで網羅", "申し送り・報告記録を自動作成し、コピーや印刷で記録へ", "観察項目がそろうので、新人の観察教育にも使える"],
-              appUrl: "https://tacchibanana.github.io/ONMUSUBI-JYOUTAI-KANSATU/", docUrl: "https://tacchibanana.github.io/RENKEIKANSATU-SETUMEI/" },
+              appUrl: "https://tacchibanana.github.io/RENKEI-KANSATU-/", docUrl: "https://tacchibanana.github.io/RENKEIKANSATU-SETUMEI/" },
             { id: 2, category: "package", step: "STEP 2　急変の予兆", title: "急変予兆キャッチャー",
               desc: "qSOFA-NEWS2結果を元に現場の対応ルールを表示する機能。医師・看護師への報告文もその場で作成します。",
               scene: "「なんか変」と感じたとき、夜間に一人で判断を迫られたとき",
@@ -197,7 +197,7 @@
               desc: "国の事故報告様式（改正案）に沿ってスマホで入力し、そのまま行政提出用の様式で印刷できます。原因分析と再発防止策まで一つの流れで記録します。",
               scene: "転倒・転落・誤薬などの事故やヒヤリハットが起きたとき、委員会で振り返るとき",
               features: ["国の事故報告様式（改正案）に対応し、行政提出様式と事業所内控えを印刷", "影響レベル・時刻ごとの経過・原因分析・再発防止策を一つの画面で記録", "Googleドライブへの保存に対応し、月次の傾向分析につなげられる"],
-              appUrl: "https://tacchibanana.github.io/JIKOHOUKOKU-V3/", docUrl: "https://tacchibanana.github.io/Jikohoukoku-setumei/" },
+              appUrl: "https://tacchibanana.github.io/JOKOHOUKOKU-2027-gimu/", docUrl: "https://tacchibanana.github.io/Jikohoukoku-setumei/" },
             { id: 4, category: "option", step: "情報共有", title: "デジタル付箋アプリ",
               desc: "部署や宛先を指定して、申し送りや「あとで確認」を写真つきの付箋で共有。チームの抜け漏れを防ぎます。",
               scene: "勤務交代の申し送り、職種間の連絡",
@@ -221,6 +221,10 @@
         // v2: 安全対策パッケージ版。旧バージョンで保存した内容（onmusubi_apps）は読み込まない
         const APPS_KEY = 'onmusubi_apps_v2';
         let appData = JSON.parse(localStorage.getItem(APPS_KEY)) || structuredClone(initialApps);
+        // 連携観察アプリのURL変更（旧URLのまま保存された設定を新URLへ置き換える）
+        appData.forEach(a => { if (a.appUrl === 'https://tacchibanana.github.io/ONMUSUBI-JYOUTAI-KANSATU/') a.appUrl = 'https://tacchibanana.github.io/RENKEI-KANSATU-/'; });
+        // 事故報告アプリのURL変更（同上）
+        appData.forEach(a => { if (a.appUrl === 'https://tacchibanana.github.io/JIKOHOUKOKU-V3/') a.appUrl = 'https://tacchibanana.github.io/JOKOHOUKOKU-2027-gimu/'; });
         let linkData = JSON.parse(localStorage.getItem('onmusubi_links')) || structuredClone(initialLinks);
 
         const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
